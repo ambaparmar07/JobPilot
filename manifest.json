@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Autofill - Job Application Assistant",
+  "version": "1.0.0",
+  "description": "Smart, accurate autofill for job applications with custom key-value mapping and one-click filling.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "tabs"
+  ],
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://*.linkedin.com/*"
+      ],
+      "all_frames": true,
+      "js": ["data/defaultProfile.js", "dist/matcher.js", "dist/emailFinder.js", "scripts/content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.linkedin.com/*"],
+      "js": ["data/defaultProfile.js", "scripts/linkedin.js"],
+      "css": ["styles/linkedin.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "autofill_page": {
+      "suggested_key": {
+        "default": "Alt+Shift+F",
+        "mac": "Alt+Shift+F"
+      },
+      "description": "Autofill current job application page"
+    }
+  }
+}

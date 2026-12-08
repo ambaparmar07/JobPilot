@@ -1,0 +1,29 @@
+{
+  "name": "jobpilot",
+  "version": "1.0.0",
+  "description": "Smart Autofill & Adaptive Intelligence Engine - Job Application Assistant Chrome Extension",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --config vite.matcher.config.ts && vite build --config vite.email.config.ts && vite build --config vite.background.config.ts && vite build --config vite.resume.config.ts",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^20.12.7",
+    "@typescript-eslint/eslint-plugin": "^8.24.0",
+    "@typescript-eslint/parser": "^8.24.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.7.3",
+    "vite": "^5.2.10",
+    "vitest": "^1.5.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^3.11.174"
+  }
+}

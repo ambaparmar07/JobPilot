@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+assets/
+scripts/
+popup/
+data/
+styles/
+test/
+manifest.json
+README.md

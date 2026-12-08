@@ -1,0 +1,345 @@
+/* Floating button, badges, and notification banner styles */
+#smart-autofill-float-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483640;
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4), 0 8px 10px -6px rgba(79, 70, 229, 0.2);
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#smart-autofill-float-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5), 0 10px 12px -5px rgba(79, 70, 229, 0.3);
+}
+
+#smart-autofill-float-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.smart-autofill-fab-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.smart-autofill-fab-text {
+  letter-spacing: 0.3px;
+}
+
+/* Field highlight animation when filled */
+.smart-autofill-highlight {
+  animation: smartAutofillGlow 1.8s ease-in-out forwards !important;
+  border-color: #6366f1 !important;
+}
+
+@keyframes smartAutofillGlow {
+  0% {
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.6);
+    background-color: rgba(99, 102, 241, 0.08);
+  }
+  70% {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.3);
+    background-color: rgba(99, 102, 241, 0.03);
+  }
+  100% {
+    box-shadow: none;
+    background-color: transparent;
+  }
+}
+
+/* Success notification pill */
+#smart-autofill-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-16px) scale(0.96);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#smart-autofill-notification.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.smart-autofill-pill {
+  background: #111827;
+  color: #f3f4f6;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.smart-autofill-pill svg {
+  color: #10b981;
+}
+
+/* Gmail Compose specific button */
+.smart-autofill-gmail-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  margin-left: 8px !important;
+  margin-right: 4px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  font-family: 'Google Sans', Roboto, RobotoDraft, Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.25px !important;
+  border-radius: 18px !important;
+  border: none !important;
+  outline: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  vertical-align: middle !important;
+  user-select: none !important;
+  z-index: 10 !important;
+}
+
+.smart-autofill-gmail-btn:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 100%) !important;
+  box-shadow: 0 2px 6px 2px rgba(60, 64, 67, 0.3) !important;
+  transform: translateY(-1px) !important;
+}
+
+.smart-autofill-gmail-btn:active {
+  transform: translateY(1px) !important;
+}
+
+.smart-autofill-gmail-btn.success {
+  background: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4) !important;
+}
+
+.smart-autofill-gmail-btn svg {
+  flex-shrink: 0;
+}
+
+/* Dual Floating Action Button on general websites */
+.smart-autofill-fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483640;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.smart-autofill-fab-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+.smart-autofill-fab-secondary:hover {
+  background: #334155 !important;
+}
+
+/* On-page Email Finder Modal / Drawer */
+#smart-email-finder-panel {
+  position: fixed;
+  top: 70px;
+  right: 24px;
+  width: 360px;
+  max-height: 80vh;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  z-index: 2147483645;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: smartSlideIn 0.25s ease-out;
+}
+
+@keyframes smartSlideIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.sef-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #1e293b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sef-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.sef-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.sef-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sef-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  max-height: calc(80vh - 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sef-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease;
+}
+
+.sef-card:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.sef-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sef-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.sef-badge.careers {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.sef-badge.contact {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.sef-badge.support {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.sef-badge.other {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.sef-email-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-all;
+  user-select: all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sef-source {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.sef-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sef-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sef-btn-copy {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.sef-btn-copy:hover {
+  background: #475569;
+}
+
+.sef-btn-copy.copied {
+  background: #10b981 !important;
+  color: white !important;
+}
+
+.sef-btn-gmail {
+  background: #4f46e5;
+  color: white;
+  text-decoration: none;
+}
+
+.sef-btn-gmail:hover {
+  background: #4338ca;
+}

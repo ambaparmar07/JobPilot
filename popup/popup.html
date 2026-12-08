@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div>
+          <h1>Smart Autofill</h1>
+          <p class="subtitle">1-Click Job Application Filler</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-find-emails" class="btn-header-finder" title="Find Career & Contact Emails on current site">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          Find Emails
+        </button>
+        <button id="btn-fill-now" class="btn-primary" title="Autofill active page or Gmail compose">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          Fill Page
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="tab-personal">Personal</button>
+      <button class="tab-btn" data-tab="tab-experience">Experience</button>
+      <button class="tab-btn" data-tab="tab-email">Email & Resume</button>
+      <button class="tab-btn" data-tab="tab-links">Links</button>
+      <button class="tab-btn" data-tab="tab-questions">Q&A</button>
+      <button class="tab-btn" data-tab="tab-custom">Custom Keys</button>
+    </nav>
+
+    <!-- Tab Contents -->
+    <main class="tab-content-area">
+      <!-- Personal Tab -->
+      <section id="tab-personal" class="tab-pane active">
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" data-bind="firstName">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" data-bind="lastName">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" data-bind="email">
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" data-bind="phone">
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" data-bind="dob">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="street">Street Address</label>
+          <input type="text" id="street" data-bind="street" placeholder="e.g. 123 Main St, Apt 4B">
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" data-bind="city">
+          </div>
+          <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" data-bind="state">
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" data-bind="country">
+          </div>
+          <div class="form-group">
+            <label for="postalCode">Postal Code</label>
+            <input type="text" id="postalCode" data-bind="postalCode">
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="currentLocation">Current Location</label>
+            <input type="text" id="currentLocation" data-bind="currentLocation">
+          </div>
+          <div class="form-group">
+            <label for="currentAddress">Full Address</label>
+            <input type="text" id="currentAddress" data-bind="currentAddress">
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Tab -->
+      <section id="tab-experience" class="tab-pane">
+        <div class="form-group">
+          <label for="currentTitle">Current Job Title</label>
+          <input type="text" id="currentTitle" data-bind="currentTitle">
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="currentCompany">Current Company</label>
+            <input type="text" id="currentCompany" data-bind="currentCompany">
+          </div>
+          <div class="form-group">
+            <label for="experienceYears">Years of Exp</label>
+            <input type="text" id="experienceYears" data-bind="experienceYears">
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="experienceMonths">Additional Months</label>
+            <input type="text" id="experienceMonths" data-bind="experienceMonths" placeholder="e.g. 6">
+          </div>
+          <div class="form-group">
+            <label for="totalExperience">Total Experience</label>
+            <input type="text" id="totalExperience" data-bind="totalExperience" placeholder="e.g. 2 years 6 months">
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="relevantExperience">Relevant Experience</label>
+            <input type="text" id="relevantExperience" data-bind="relevantExperience" placeholder="e.g. 2 years">
+          </div>
+          <div class="form-group">
+            <label for="highestQualification">Highest Qualification</label>
+            <input type="text" id="highestQualification" data-bind="highestQualification" placeholder="e.g. B.Tech / M.S.">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Skills (Comma-separated)</label>
+          <textarea id="skills" data-bind="skills" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="university">University / College</label>
+          <input type="text" id="university" data-bind="university">
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="degree">Degree / Major</label>
+            <input type="text" id="degree" data-bind="degree">
+          </div>
+          <div class="form-group">
+            <label for="graduationYear">Graduation Year</label>
+            <input type="text" id="graduationYear" data-bind="graduationYear">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="summary">Professional Summary</label>
+          <textarea id="summary" data-bind="summary" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="experienceDetails">Work Experience Details (Past/Current Company Projects)</label>
+          <textarea id="experienceDetails" data-bind="experienceDetails" rows="3" placeholder="Describe your work experience, roles, and project accomplishments..."></textarea>
+        </div>
+
+        <!-- Dynamic Work Experience History -->
+        <div class="dynamic-section-header" style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+          <span style="font-size: 12px; font-weight: 700; color: #f1f5f9; text-transform: uppercase; letter-spacing: 0.5px;">Work Experience History</span>
+          <button type="button" id="btn-add-experience" class="btn-sm" title="Add another role">+ Add Role</button>
+        </div>
+        <div id="experience-entries-container" class="entries-container">
+          <!-- Dynamically populated entries -->
+        </div>
+
+        <!-- Dynamic Education History -->
+        <div class="dynamic-section-header" style="display: flex; justify-content: space-between; align-items: center; margin: 18px 0 8px 0; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+          <span style="font-size: 12px; font-weight: 700; color: #f1f5f9; text-transform: uppercase; letter-spacing: 0.5px;">Education & Qualifications</span>
+          <button type="button" id="btn-add-education" class="btn-sm" title="Add another qualification">+ Add Degree</button>
+        </div>
+        <div id="education-entries-container" class="entries-container">
+          <!-- Dynamically populated entries -->
+        </div>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="coverLetter">Cover Letter / Note to Hiring Team</label>
+          <textarea id="coverLetter" data-bind="coverLetter" rows="3"></textarea>
+        </div>
+      </section>
+
+      <!-- Email & Resume Tab -->
+      <section id="tab-email" class="tab-pane">
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="emailSubject" style="margin: 0;">Default Email Subject (Gmail Compose)</label>
+            <span id="email-draft-status" class="draft-badge auto">Auto-Drafted</span>
+          </div>
+          <input type="text" id="emailSubject" data-bind="emailSubject" placeholder="e.g. Application for Software Developer | MERN & React Native">
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="emailBody" style="margin: 0;">Email Body Pitch / Message Text</label>
+            <button type="button" id="btn-regenerate-email" style="background: none; border: none; font-size: 11px; color: #818cf8; cursor: pointer; text-decoration: underline;" title="Regenerate clean draft from confirmed candidate profile">Regenerate Draft</button>
+          </div>
+          <textarea id="emailBody" data-bind="emailBody" rows="7" placeholder="Your pitch or cover letter for emails..."></textarea>
+        </div>
+
+        <div class="resume-box">
+          <div class="resume-header">
+            <label style="font-weight: 600; color: #f1f5f9; font-size: 12px; margin: 0;">Resume Attachment</label>
+            <span id="resume-badge" style="font-size: 10px; background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 2px 7px; border-radius: 4px; font-weight: 700;">ATTACHMENT READY</span>
+          </div>
+
+          <div class="resume-file-info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span id="resume-file-name">Amba Parmar Resume.pdf</span>
+          </div>
+
+          <p style="font-size: 11px; color: #94a3b8; margin-top: 6px; line-height: 1.4;">
+            This resume is automatically attached when you click <b>Auto Fill</b> inside any Gmail message compose window.
+          </p>
+
+          <div class="resume-actions">
+            <label class="btn-upload-label" for="custom-resume-input">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Upload Custom PDF
+            </label>
+            <input type="file" id="custom-resume-input" accept="application/pdf" style="display: none;">
+            <button type="button" id="btn-reset-resume" class="btn-reset-resume" title="Revert to default bundled resume">Reset to Amba Parmar Resume.pdf</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Links Tab -->
+      <section id="tab-links" class="tab-pane">
+        <div class="form-group">
+          <label for="linkedin">LinkedIn Profile URL</label>
+          <input type="url" id="linkedin" data-bind="linkedin">
+        </div>
+
+        <div class="form-group">
+          <label for="github">GitHub Profile URL</label>
+          <input type="url" id="github" data-bind="github">
+        </div>
+
+        <div class="form-group">
+          <label for="portfolio">Portfolio / Personal Website</label>
+          <input type="url" id="portfolio" data-bind="portfolio">
+        </div>
+      </section>
+
+      <!-- Q&A Tab -->
+      <section id="tab-questions" class="tab-pane">
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="authorizedToWork">Authorized to Work?</label>
+            <select id="authorizedToWork" data-bind="authorizedToWork">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="requireSponsorship">Require Visa Sponsor?</label>
+            <select id="requireSponsorship" data-bind="requireSponsorship">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <input type="text" id="gender" data-bind="gender">
+          </div>
+          <div class="form-group">
+            <label for="pronouns">Pronouns</label>
+            <input type="text" id="pronouns" data-bind="pronouns">
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="noticePeriod">Notice Period</label>
+            <input type="text" id="noticePeriod" data-bind="noticePeriod">
+          </div>
+          <div class="form-group">
+            <label for="willingToRelocate">Willing to Relocate?</label>
+            <select id="willingToRelocate" data-bind="willingToRelocate">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="currentCtc">Current CTC / Salary</label>
+            <input type="text" id="currentCtc" data-bind="currentCtc" placeholder="e.g. $120,000 or 12 LPA">
+          </div>
+          <div class="form-group">
+            <label for="expectedCtc">Expected CTC</label>
+            <input type="text" id="expectedCtc" data-bind="expectedCtc" placeholder="e.g. $140,000 or 15 LPA">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="expectedSalary">Expected Salary</label>
+          <input type="text" id="expectedSalary" data-bind="expectedSalary" placeholder="e.g. 140000 or $140,000">
+        </div>
+
+        <div class="field-grid">
+          <div class="form-group">
+            <label for="salaryCurrency">Salary Currency</label>
+            <input type="text" id="salaryCurrency" data-bind="salaryCurrency" placeholder="e.g. USD, INR, EUR">
+          </div>
+          <div class="form-group">
+            <label for="salaryPeriod">Salary Period</label>
+            <input type="text" id="salaryPeriod" data-bind="salaryPeriod" placeholder="e.g. Annual or Monthly">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="reasonForLeaving" style="margin: 0;">Why do you want to leave current company?</label>
+            <button type="button" id="btn-ai-leaving" style="background: none; border: none; font-size: 10.5px; color: #818cf8; cursor: pointer; text-decoration: underline;">AI Draft</button>
+          </div>
+          <textarea id="reasonForLeaving" data-bind="reasonForLeaving" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="whyThisCompany" style="margin: 0;">Why do you want to work here?</label>
+            <button type="button" id="btn-ai-why" style="background: none; border: none; font-size: 10.5px; color: #818cf8; cursor: pointer; text-decoration: underline;">AI Draft</button>
+          </div>
+          <textarea id="whyThisCompany" data-bind="whyThisCompany" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="strengths" style="margin: 0;">Key Strengths & Value Proposition</label>
+            <button type="button" id="btn-ai-strengths" style="background: none; border: none; font-size: 10.5px; color: #818cf8; cursor: pointer; text-decoration: underline;">AI Draft</button>
+          </div>
+          <textarea id="strengths" data-bind="strengths" rows="2"></textarea>
+        </div>
+      </section>
+
+      <!-- Custom Keys Tab -->
+      <section id="tab-custom" class="tab-pane">
+        <p class="info-note">Add custom keys/keywords that match specific questions on company forms.</p>
+        
+        <div id="custom-fields-container" class="custom-fields-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <button id="btn-add-custom" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Custom Field
+        </button>
+      </section>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="app-footer">
+      <button id="btn-clear-profile" class="btn-danger-outline" type="button" title="Clear candidate profile">Clear Profile</button>
+      <span id="save-status" class="save-indicator">All changes saved locally</span>
+      <button id="btn-save" class="btn-primary">Save Profile</button>
+    </footer>
+
+    <!-- Clear Profile Confirmation Modal -->
+    <div id="clear-profile-modal" class="modal-backdrop-overlay">
+      <div class="modal-dialog">
+        <header style="margin-bottom: 12px;">
+          <h4 style="margin: 0; color: #ef4444; display: flex; align-items: center; gap: 8px; font-size: 14px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Clear Candidate Profile?
+          </h4>
+        </header>
+        <div style="font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px;">
+          <p style="margin: 0 0 8px 0;">This will clear candidate-specific information across Personal, Experience, Email Drafts, Links, and candidate Q&A.</p>
+          <p style="margin: 0 0 12px 0; color: #94a3b8; font-size: 11px;">Application preferences (Work Authorization, Sponsorship, Relocation) and your custom question keys will be preserved.</p>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; font-size: 11.5px; color: #f1f5f9;">
+            <input type="checkbox" id="chk-remove-pdf" style="cursor: pointer;">
+            <span>Also remove uploaded PDF resume (reverts to bundled fallback)</span>
+          </label>
+        </div>
+        <footer style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" id="btn-cancel-clear" class="btn-secondary" style="flex: initial;">Cancel</button>
+          <button type="button" id="btn-confirm-clear" class="btn-danger">Clear Profile</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Dedicated Finder Overlay (Toggled ONLY via top header button) -->
+    <div id="finder-view-overlay">
+      <header class="fvo-header">
+        <button type="button" id="btn-finder-back" class="btn-back-to-profile" title="Return to Profile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Profile
+        </button>
+        <span style="font-size: 13px; font-weight: 700; color: #f1f5f9;">Smart Email Finder</span>
+      </header>
+
+      <div class="fvo-content">
+        <div class="finder-top-bar" style="margin: 0;">
+          <div class="finder-site-row">
+            <span class="finder-site-domain">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span id="finder-current-domain">Active Website</span>
+            </span>
+            <button type="button" id="btn-popup-scan" class="btn-primary" style="padding: 5px 11px; font-size: 11.5px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+              </svg>
+              Scan Website
+            </button>
+          </div>
+          <span id="finder-status-text" class="finder-status">Click "Scan Website" to crawl for Careers, Contact & Support emails.</span>
+        </div>
+
+        <div id="finder-results-container" class="finder-emails-list">
+          <div style="text-align: center; padding: 24px 12px; color: #64748b; font-size: 12px; font-style: italic;">
+            Ready to find verified emails. Priority order: Careers & Hiring > Contact & About > Support.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Review & Confirmation Overlay -->
+    <div id="resume-review-overlay" class="review-overlay">
+      <header class="rvo-header">
+        <div class="rvo-header-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.3">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span id="rvo-title">Review Extracted Details</span>
+        </div>
+        <button type="button" id="btn-review-close" class="btn-icon-close" title="Cancel & Close">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Loading / Parsing State -->
+      <div id="rvo-loading" class="rvo-state-panel">
+        <div class="rvo-spinner"></div>
+        <h4 id="rvo-loading-title">Reading resume…</h4>
+        <p id="rvo-loading-desc">Extracting text and candidate details locally in your browser.</p>
+      </div>
+
+      <!-- Error / Scanned Document State -->
+      <div id="rvo-error" class="rvo-state-panel" style="display: none;">
+        <div class="rvo-error-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h4 id="rvo-error-title">No readable text found</h4>
+        <p id="rvo-error-desc">This PDF may be a scanned image or document (OCR is not supported yet). Your file was saved as an attachment, but profile fields could not be auto-extracted.</p>
+        <button type="button" id="btn-rvo-error-close" class="btn-primary" style="margin-top: 15px;">Close</button>
+      </div>
+
+      <!-- Review Form State -->
+      <div id="rvo-form" class="rvo-form-container" style="display: none;">
+        <div class="rvo-banner">
+          <div class="rvo-banner-text">
+            <span id="rvo-detection-summary">Found fields from your resume.</span>
+            <small>Verify or edit values below before applying to your profile.</small>
+          </div>
+        </div>
+
+        <div class="rvo-scrollable-fields">
+          <!-- Personal Info -->
+          <div class="rvo-section-title">Personal Information</div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-firstName">First Name <span class="review-tag" id="tag-firstName"></span></label>
+              <input type="text" id="review-firstName">
+            </div>
+            <div class="form-group">
+              <label for="review-lastName">Last Name <span class="review-tag" id="tag-lastName"></span></label>
+              <input type="text" id="review-lastName">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="review-email">Email Address <span class="review-tag" id="tag-email"></span></label>
+            <input type="email" id="review-email">
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-phone">Phone Number <span class="review-tag" id="tag-phone"></span></label>
+              <input type="tel" id="review-phone">
+            </div>
+            <div class="form-group">
+              <label for="review-city">City <span class="review-tag" id="tag-city"></span></label>
+              <input type="text" id="review-city">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="review-street">Street Address <span class="review-tag" id="tag-street"></span></label>
+            <input type="text" id="review-street">
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-state">State <span class="review-tag" id="tag-state"></span></label>
+              <input type="text" id="review-state">
+            </div>
+            <div class="form-group">
+              <label for="review-country">Country <span class="review-tag" id="tag-country"></span></label>
+              <input type="text" id="review-country">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="review-postalCode">Postal / ZIP Code <span class="review-tag" id="tag-postalCode"></span></label>
+            <input type="text" id="review-postalCode">
+          </div>
+
+          <!-- Professional -->
+          <div class="rvo-section-title">Professional Role & Experience</div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-currentTitle">Job Title <span class="review-tag" id="tag-currentTitle"></span></label>
+              <input type="text" id="review-currentTitle">
+            </div>
+            <div class="form-group">
+              <label for="review-currentCompany">Company <span class="review-tag" id="tag-currentCompany"></span></label>
+              <input type="text" id="review-currentCompany">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-experienceYears">Years of Exp <span class="review-tag" id="tag-experienceYears"></span></label>
+              <input type="text" id="review-experienceYears">
+            </div>
+            <div class="form-group">
+              <label for="review-experienceMonths">Additional Months <span class="review-tag" id="tag-experienceMonths"></span></label>
+              <input type="text" id="review-experienceMonths">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-totalExperience">Total Experience <span class="review-tag" id="tag-totalExperience"></span></label>
+              <input type="text" id="review-totalExperience">
+            </div>
+            <div class="form-group">
+              <label for="review-relevantExperience">Relevant Experience <span class="review-tag" id="tag-relevantExperience"></span></label>
+              <input type="text" id="review-relevantExperience">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="review-noticePeriod">Notice Period <span class="review-tag" id="tag-noticePeriod"></span></label>
+            <input type="text" id="review-noticePeriod">
+          </div>
+          <div class="form-group">
+            <label for="review-skills">Skills (Comma-separated) <span class="review-tag" id="tag-skills"></span></label>
+            <textarea id="review-skills" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="review-summary">Summary <span class="review-tag" id="tag-summary"></span></label>
+            <textarea id="review-summary" rows="3"></textarea>
+          </div>
+
+          <div style="margin: 10px 0;">
+            <div style="font-size: 11px; font-weight: 600; color: #a5b4fc; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+              <span>Identified Work Experience Roles</span>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="review-tag" id="tag-workExperienceEntries"></span>
+                <button type="button" id="btn-rvo-add-work" class="btn-sm" style="padding: 1px 7px; font-size: 10px; height: 20px; line-height: 16px;" title="Add work role">+ Add</button>
+              </div>
+            </div>
+            <div id="rvo-work-entries-container" class="entries-container"></div>
+          </div>
+
+          <!-- Salary & CTC -->
+          <div class="rvo-section-title">Salary & Compensation</div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-currentCtc">Current CTC <span class="review-tag" id="tag-currentCtc"></span></label>
+              <input type="text" id="review-currentCtc">
+            </div>
+            <div class="form-group">
+              <label for="review-expectedCtc">Expected CTC <span class="review-tag" id="tag-expectedCtc"></span></label>
+              <input type="text" id="review-expectedCtc">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-salaryCurrency">Salary Currency <span class="review-tag" id="tag-salaryCurrency"></span></label>
+              <input type="text" id="review-salaryCurrency">
+            </div>
+            <div class="form-group">
+              <label for="review-salaryPeriod">Salary Period <span class="review-tag" id="tag-salaryPeriod"></span></label>
+              <input type="text" id="review-salaryPeriod">
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="rvo-section-title">Education</div>
+          <div class="form-group">
+            <label for="review-university">University / College <span class="review-tag" id="tag-university"></span></label>
+            <input type="text" id="review-university">
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-degree">Degree / Qualification <span class="review-tag" id="tag-degree"></span></label>
+              <input type="text" id="review-degree">
+            </div>
+            <div class="form-group">
+              <label for="review-major">Field of Study / Major <span class="review-tag" id="tag-major"></span></label>
+              <input type="text" id="review-major">
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="form-group">
+              <label for="review-highestQualification">Highest Qualification <span class="review-tag" id="tag-highestQualification"></span></label>
+              <input type="text" id="review-highestQualification">
+            </div>
+            <div class="form-group">
+              <label for="review-graduationYear">Graduation Year <span class="review-tag" id="tag-graduationYear"></span></label>
+              <input type="text" id="review-graduationYear">
+            </div>
+          </div>
+
+          <div style="margin: 10px 0;">
+            <div style="font-size: 11px; font-weight: 600; color: #a5b4fc; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between;">
+              <span>Identified Degrees & Qualifications</span>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="review-tag" id="tag-educationEntries"></span>
+                <button type="button" id="btn-rvo-add-edu" class="btn-sm" style="padding: 1px 7px; font-size: 10px; height: 20px; line-height: 16px;" title="Add qualification">+ Add</button>
+              </div>
+            </div>
+            <div id="rvo-education-entries-container" class="entries-container"></div>
+          </div>
+
+          <!-- Links -->
+          <div class="rvo-section-title">Links</div>
+          <div class="form-group">
+            <label for="review-linkedin">LinkedIn Profile <span class="review-tag" id="tag-linkedin"></span></label>
+            <input type="url" id="review-linkedin">
+          </div>
+          <div class="form-group">
+            <label for="review-github">GitHub Profile <span class="review-tag" id="tag-github"></span></label>
+            <input type="url" id="review-github">
+          </div>
+          <div class="form-group">
+            <label for="review-portfolio">Portfolio / Website <span class="review-tag" id="tag-portfolio"></span></label>
+            <input type="url" id="review-portfolio">
+          </div>
+        </div>
+
+        <!-- Action Footer -->
+        <footer class="rvo-footer">
+          <button type="button" id="btn-review-cancel" class="btn-secondary">Cancel</button>
+          <button type="button" id="btn-review-apply" class="btn-primary">Apply to Profile</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="../data/defaultProfile.js"></script>
+  <script src="../dist/resumeParser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
